@@ -221,11 +221,10 @@ private fun TopBar(title: String?, searching: Boolean, onBack: () -> Unit, onSea
             fontWeight = if (title == null && !searching) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(10.dp))
         DemoChip()
-        Spacer(Modifier.weight(1f))
         if (!searching) {
             IconButton(onClick = onSearch) { Icon(SampleIcons.Search, contentDescription = "Search") }
         }
