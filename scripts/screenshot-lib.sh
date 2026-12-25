@@ -157,6 +157,9 @@ capture() {
   local name="$1" expected="$2"
   dismiss_system_dialogs
   expect_on_screen "$expected"
+  # System UI rebuilds its status bar on theme and rotation changes and forgets the icons.
+  demo_network
+  sleep 1
   adb exec-out screencap -p > "$OUT/$name.png"
   if ! check_png "$OUT/$name.png"; then
     rm -f "$OUT/$name.png"

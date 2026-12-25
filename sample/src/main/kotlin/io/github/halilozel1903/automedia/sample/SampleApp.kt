@@ -227,6 +227,8 @@ private fun TopBar(title: String?, searching: Boolean, onBack: () -> Unit, onSea
         DemoChip()
         if (!searching) {
             IconButton(onClick = onSearch) { Icon(SampleIcons.Search, contentDescription = "Search") }
+        } else {
+            Spacer(Modifier.width(12.dp))
         }
     }
 }
